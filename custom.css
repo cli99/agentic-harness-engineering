@@ -1,0 +1,24 @@
+/* Wider content area for code blocks and diagrams */
+:root {
+    --content-max-width: 900px;
+}
+
+/* Better code block rendering */
+pre {
+    line-height: 1.45;
+    font-size: 0.85em;
+}
+
+/* Better table styling */
+table {
+    width: 100%;
+}
+
+table th {
+    white-space: nowrap;
+}
+
+/* Subtle part dividers */
+.part-title {
+    margin-top: 2em;
+}

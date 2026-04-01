@@ -1,0 +1,20 @@
+[book]
+title = "Agentic Harness Engineering"
+authors = ["Cheng Li"]
+description = "From zero to expert-level understanding of how agentic coding assistants work."
+language = "en"
+src = "src"
+
+[build]
+build-dir = "build"
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+git-repository-url = "https://github.com/cli99/agentic-harness-engineering"
+edit-url-template = "https://github.com/cli99/agentic-harness-engineering/edit/main/src/{path}"
+additional-css = ["custom.css"]
+no-section-label = false
+
+[output.html.search]
+enable = true
