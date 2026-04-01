@@ -15,7 +15,7 @@ documented APIs, general software engineering patterns, and user-observable beha
 
 ## How to read this book
 
-The book is organized in four parts:
+The book is organized in five parts:
 
 **Part I: Foundations** (Chapters 1-3) introduces what a harness is, the core
 agentic loop, and system prompt engineering. Start here if you're new to the field.
@@ -28,8 +28,12 @@ harness.
 management, subagents, memory, MCP, and extensibility. These are what separate a
 toy agent from a production system.
 
-**Part IV: Production** (Chapters 13-17) covers security, cost tracking, plugins,
-remote execution, and a practical build roadmap with working code.
+**Part IV: Production** (Chapters 13-21) covers security, cost tracking, plugins,
+remote execution, model routing, observability, and input handling. These are the
+concerns that matter when real users depend on your agent.
+
+**Part V: Build** (Chapters 17-18) provides a practical build roadmap from 60-line
+MVP to production system, with working code and key takeaways.
 
 **Appendices** provide pseudocode implementations and architecture visualizations
 you can reference while building.

@@ -59,19 +59,68 @@ content_block_stop   (index 1 — tool 1 complete, start executing)
 The harness must track JSON accumulation **per content block index** (using a
 dictionary), since multiple tool inputs can stream simultaneously.
 
-### Streaming error recovery
+### Streaming tool execution
 
-If streaming encounters errors mid-response:
+Tools don't wait for the full API response. The streaming tool executor begins
+execution as soon as each tool_use block finishes streaming:
+
+```
+Tool states: QUEUED → EXECUTING → COMPLETED → YIELDED
+
+Concurrency rules:
+  - Concurrent-safe tools (Read, Glob, Grep) → execute in parallel
+  - Mutation tools (Edit, Write, Bash) → exclusive access, wait for all
+    prior tools to finish
+  - Results emitted in SUBMISSION ORDER (not completion order)
+```
+
+This means: if the model calls Read(a.rs), Read(b.rs), Edit(a.rs) in one response,
+the two reads start immediately in parallel. The edit waits for both reads to finish,
+then executes alone. Results are always returned in the order [a.rs read, b.rs read,
+a.rs edit] regardless of which completed first.
+
+### Progress streaming
+
+Tools emit progress updates during execution (search results arriving, file upload
+percentage, test output streaming). These progress messages **bypass normal
+buffering** — they're yielded immediately to the UI even while the tool is still
+running. This lets users see partial results in real-time.
+
+### Error recovery during streaming
+
+If streaming encounters errors:
+
 - **Malformed JSON** — accumulated tool input fails to parse → return error result
+  to the model, let it try a different approach
 - **Stream cutoff** — connection drops mid-response → retry the API call
-- **Fallback** — if streaming fails on first attempt, switch to fallback model
+- **Fallback** — if streaming fails on the first attempt, switch to a fallback
+  model and retry with clean context (strip model-specific thinking blocks)
 
-### Terminal rendering
+### Terminal rendering architecture
 
-Production harnesses use rich terminal rendering:
+Production harnesses use rich terminal rendering with multiple layers:
 
-- **Markdown rendering** — Bold, italic, code blocks, tables
-- **Syntax highlighting** — Code blocks colored by language
-- **Spinners** — Animated indicators during API calls and tool execution
-- **Diff rendering** — File edits shown as colored diffs
-- **Progress callbacks** — Tools report progress during execution
+**Text rendering:**
+- Markdown parsed and rendered inline (bold, italic, code blocks, tables)
+- Syntax highlighting for code blocks (async, with unstyled fallback)
+- Code block language detection for appropriate colorization
+
+**Tool rendering:**
+- Each tool type has a dedicated renderer (diffs for edits, line numbers for
+  reads, structured output for searches)
+- Spinners with blinking indicators during execution (synchronized animation
+  clock — all spinners blink together)
+- Multiple concurrent tools show parallel status indicators
+
+**Diff rendering:**
+- Structured patches with line-level changes (additions in green, deletions in red)
+- Word-level diffing within changed lines (shows exactly which words changed)
+- Context lines around changes for readability
+
+**Performance optimizations:**
+- Screen buffer with interned character/style pools (reduces memory for repeated
+  chars like spaces)
+- Incremental rendering — only redraw cells that changed between frames
+- Scroll optimization — when only a scroll happened (no layout changes), emit
+  hardware scroll commands instead of rewriting pixels
+- Animation clock pauses when terminal loses focus (no CPU waste on hidden windows)

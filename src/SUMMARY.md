@@ -37,12 +37,15 @@
 - [Cost Tracking and Token Accounting](14-cost-tracking.md)
 - [Plugin Architecture](15-plugins.md)
 - [Remote Execution](16-remote-execution.md)
-- [Building Your Own](17-building-your-own.md)
+- [Model Selection and Routing](20-model-routing.md)
+- [Observability and Debugging](19-observability.md)
+- [Input Handling and Keybindings](21-input-handling.md)
 
 ---
 
-# Closing
+# Part V: Build
 
+- [Building Your Own](17-building-your-own.md)
 - [Key Takeaways](18-key-takeaways.md)
 
 ---

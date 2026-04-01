@@ -70,11 +70,17 @@ src/
 ├── 14-cost-tracking.md
 ├── 15-plugins.md
 ├── 16-remote-execution.md
-├── 17-building-your-own.md         # Roadmap + working code
+├── 20-model-routing.md              # Multi-model selection and fallback
+├── 19-observability.md              # Tracing, metrics, debugging
+├── 21-input-handling.md             # Vim mode, keybindings, slash commands
 │
+│  Part V: Build
+├── 17-building-your-own.md          # Roadmap + working code
 ├── 18-key-takeaways.md
-├── appendix-a-pseudocode.md        # Pseudocode for all key patterns
-└── appendix-b-visualizations.md    # ASCII architecture diagrams
+│
+│  Appendices
+├── appendix-a-pseudocode.md
+└── appendix-b-visualizations.md
 ```
 
 ## What this book is
